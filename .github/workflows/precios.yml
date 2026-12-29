@@ -35,8 +35,9 @@ jobs:
           git push
       - name: Preparar la web
         run: |
-          mkdir _site
+          mkdir -p _site/platos
           cp index.html app.css app.js precios.js recetas.js _site/
+          cp platos/*.webp _site/platos/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
