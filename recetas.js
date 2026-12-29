@@ -109,5 +109,5 @@ const F={
  limon:()=>'<circle cy="2" r="12" fill="#4b8f22"/><circle r="12" fill="#7ec23b"/><circle r="9.5" fill="#dff2a5"/><path d="M0-9V9M-8-4L8 4M-8 4L8-4" stroke="#a9d45f" stroke-width="2"/>',
  tortilla:()=>'<ellipse cy="4" rx="27" ry="23" fill="#b87b14"/><ellipse rx="27" ry="23" fill="#f5bf3f"/><path d="M0 0L27-5A27 23 0 0 1 14 20Z" fill="#fffdf8"/>'+pts(9,18,(x,y,i)=>x>5&&y>-4?'':`<circle cx="${x}" cy="${y}" r="3.4" fill="${i%3?'#ffe08c':'#d1902a'}"/>`),
 };
-window.plato=(l,cls='')=>`<svg class="plato ${cls}" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="62" cy="67" rx="55" ry="52" fill="#0003"/><circle cx="60" cy="60" r="55" fill="#e9e4ea"/><circle cx="60" cy="58.5" r="54" fill="#fff"/><circle cx="60" cy="59" r="42" fill="#f3eef3"/>${l.map(([f,x,y,s,c])=>g(x,y,s,F[f](c))).join('')}</svg>`;
+window.plato=(l,cls='')=>`<svg class="plato ${cls}" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="62" cy="67" rx="55" ry="52" fill="#0003"/><circle cx="60" cy="60" r="55" fill="#d5dfdf"/><circle cx="60" cy="58.5" r="54" fill="#fff"/><circle cx="60" cy="59" r="42" fill="#eef3f2"/>${l.map(([f,x,y,s,c])=>g(x,y,s,F[f](c))).join('')}</svg>`;
 }
