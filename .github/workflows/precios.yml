@@ -1,0 +1,51 @@
+name: Actualizar precios y publicar
+on:
+  schedule:
+    - cron: '17 9 * * 1'   # lunes, 5:17 a.m. en República Dominicana
+  workflow_dispatch:       # botón "Run workflow" para hacerlo cuando quieras
+  push:
+    branches: [main]
+concurrency:
+  group: precios
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.web.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Leer los precios de las tiendas
+        id: leer
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python3 precios/actualizar.py precios.js
+      - name: Guardar los precios nuevos
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add precios.js precios/pendientes.json
+          git diff --cached --quiet || git commit -m "Precios del $(TZ=America/Santo_Domingo date +%F)"
+          git push
+      - name: Preparar la web
+        run: |
+          mkdir _site
+          cp index.html app.css app.js precios.js recetas.js _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: Publicar la web
+        id: web
+        uses: actions/deploy-pages@v5
+      - name: Avisar si alguna tienda falló
+        if: steps.leer.outcome == 'failure'
+        run: |
+          echo "::error::Alguna tienda no se pudo leer. Sus precios anteriores se conservaron."
+          exit 1
